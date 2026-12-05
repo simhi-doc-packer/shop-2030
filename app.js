@@ -70,7 +70,7 @@ function renderHist(){
  row.style.display="flex";
  const box=$("hist");box.innerHTML="";
  h.forEach(t=>{const b=document.createElement("button");b.type="button";b.className="pill hp";b.textContent=t;
-  b.onclick=()=>{$("q").value=t;run()};box.appendChild(b)});
+  b.onclick=()=>{$("q").value=t;document.querySelector("header").classList.add("min");run()};box.appendChild(b)});
  const c=document.createElement("button");c.type="button";c.className="pill hp hclear";c.textContent=T().clear;
  c.onclick=()=>{localStorage.removeItem("s30hist");renderHist()};box.appendChild(c);
 }
@@ -209,6 +209,6 @@ function renderAll(){
  pills($("stores"),STORES.map(s=>[s.id,s.n]),st.s);
  renderHist();renderPanel();
 }
-$("f").onsubmit=e=>{e.preventDefault();$("q").blur();run()};
+$("f").onsubmit=e=>{e.preventDefault();$("q").blur();document.querySelector("header").classList.add("min");run()};
 renderAll();
-(()=>{const r=$("res"),h=document.querySelector("header");r.addEventListener("scroll",()=>{const y=r.scrollTop;if(y>90&&r.scrollHeight-r.clientHeight>420&&!h.classList.contains("min"))h.classList.add("min");else if(y<8&&h.classList.contains("min"))h.classList.remove("min")},{passive:true})})();
+(()=>{const r=$("res"),h=document.querySelector("header");$("tog").onclick=e=>{e.stopPropagation();h.classList.toggle("min")};r.addEventListener("scroll",()=>{const y=r.scrollTop;if(y>90&&r.scrollHeight-r.clientHeight>420&&!h.classList.contains("min"))h.classList.add("min");},{passive:true})})();
