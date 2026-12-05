@@ -18,7 +18,7 @@
 html,body{margin:0;height:100%;font-family:-apple-system,"SF Pro Text","Heebo","Segoe UI",Roboto,Arial,sans-serif;background:linear-gradient(160deg,var(--bg1),var(--bg2)) fixed;color:var(--tx);-webkit-text-size-adjust:100%}
 body{overscroll-behavior:none}
 #app{max-width:520px;margin:0 auto;height:100%;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-header{position:relative;margin:8px 10px 0;padding:14px 14px 10px;background:var(--surf);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);border:1px solid var(--bd);border-radius:26px;box-shadow:var(--sh);z-index:5;max-height:46vh;overflow:auto}
+header{position:relative;margin:8px 10px 0;padding:14px 14px 10px;background:var(--surf);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);border:1px solid var(--bd);border-radius:26px;box-shadow:var(--sh);z-index:5;max-height:52vh;overflow:auto}
 h1{margin:0 0 10px;font-size:21px;font-weight:800;letter-spacing:-.3px;display:flex;align-items:center;gap:10px;padding-inline-end:48px}
 .logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--ac1),var(--ac2));display:inline-flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(255,107,94,.4);flex:none}
 .logo img{filter:brightness(0) invert(1)}
@@ -28,11 +28,15 @@ h1{margin:0 0 10px;font-size:21px;font-weight:800;letter-spacing:-.3px;display:f
 .sb input::placeholder{color:var(--tx2);opacity:.7}
 .sb button{border:0;background:linear-gradient(135deg,var(--ac1),var(--ac2));color:#fff;font-size:16px;font-weight:700;border-radius:18px;padding:0 20px;min-width:68px;height:50px;box-shadow:0 4px 14px rgba(255,107,94,.4);transition:transform .15s}
 .sb button:active{transform:scale(.95)}
-.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.row{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;margin-top:6px;padding:2px 2px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.row::-webkit-scrollbar{display:none}
+#panel .row{flex-wrap:wrap;overflow:visible}
+#histrow{flex-wrap:nowrap!important;overflow-x:auto;gap:8px}#histrow .lbl{white-space:nowrap}#hist{flex-wrap:nowrap!important}
+.pill{flex:none;white-space:nowrap}
 .pill{display:inline-flex;align-items:center;gap:5px;background:var(--surf2);border:1.5px solid var(--bd);border-radius:999px;padding:0 14px;min-height:38px;font-size:14px;color:var(--tx);user-select:none;-webkit-user-select:none;transition:all .2s}
 .pill input{display:none}
 .pill.on{background:linear-gradient(135deg,var(--ac1),var(--ac2));border-color:transparent;color:#fff;font-weight:600;box-shadow:0 3px 10px rgba(255,107,94,.35)}
-.lbl{font-size:12px;color:var(--tx2);margin-top:10px;font-weight:600;letter-spacing:.2px}
+.lbl{font-size:11.5px;color:var(--tx2);margin-top:6px;font-weight:600;letter-spacing:.2px}
 #res{flex:1;overflow:auto;padding:12px 12px 24px;-webkit-overflow-scrolling:touch}
 .note{background:var(--note);border:1px solid var(--noteb);border-radius:16px;padding:12px 14px;font-size:13.5px;line-height:1.5;margin-bottom:10px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -98,6 +102,6 @@ button.pill{appearance:none;-webkit-appearance:none}
 <div id="res"><div class="empty">הקלד מוצר ולחץ חפש</div></div>
 </div>
 <script src="config.js"></script>
-<script src="lang.js?v=5"></script>
-<script src="app.js?v=5"></script>
+<script src="lang.js?v=6"></script>
+<script src="app.js?v=6"></script>
 </body></html>
