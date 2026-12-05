@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
 <defs>
 <linearGradient id="p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c69bff"/><stop offset="1" stop-color="#8b4de8"/></linearGradient>
-<linearGradient id="t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#f2b100"/></linearGradient>
+<linearGradient id="t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb3d9"/><stop offset="1" stop-color="#f252a8"/></linearGradient>
 </defs>
 <rect width="64" height="64" rx="15" fill="#fbf3e4"/>
 <path d="M24 25 v-4.5 a6.5 6.5 0 0 1 13 0 V25" fill="none" stroke="#8b4de8" stroke-width="3.4" stroke-linecap="round"/>
 <path d="M15 25 h30 l-2.6 27 a5.5 5.5 0 0 1 -5.5 5 h-11.8 a5.5 5.5 0 0 1 -5.5 -5 z" fill="url(#p)"/>
-<path d="M38 36 v-3.5 a5 5 0 0 1 10 0 V36" fill="none" stroke="#d99a00" stroke-width="3" stroke-linecap="round"/>
+<path d="M38 36 v-3.5 a5 5 0 0 1 10 0 V36" fill="none" stroke="#d63f92" stroke-width="3" stroke-linecap="round"/>
 <path d="M33 36 h22 l-2 19.5 a5 5 0 0 1 -5 4.5 h-10 a5 5 0 0 1 -5 -4.5 z" fill="url(#t)"/>
 <path fill="#ffffff" d="M51 6 l1.5 3.7 3.7 1.5 -3.7 1.5 -1.5 3.7 -1.5 -3.7 -3.7 -1.5 3.7 -1.5 z"><animate attributeName="opacity" values="1;.15;1" dur="1.7s" repeatCount="indefinite"/></path>
 <path fill="#efe4ff" d="M22 33 l1.1 2.7 2.7 1.1 -2.7 1.1 -1.1 2.7 -1.1 -2.7 -2.7 -1.1 2.7 -1.1 z"><animate attributeName="opacity" values=".9;.1;.9" dur="2.3s" repeatCount="indefinite"/></path>
