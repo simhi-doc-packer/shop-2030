@@ -138,7 +138,7 @@ function card(it){
  if(v.s==null){ship=t.shipNo}
  else if(v.s===0){ship=t.shipFree}
  else{ship="+ "+moneyS(v)+" "+t.shipPlus}
- return '<a class="card" href="'+esc(it.url)+'" style="position:relative"><img loading="lazy" src="'+esc(it.image||"")+'" alt="" onerror="this.style.visibility=\'hidden\'"><span class="tag" style="background:'+s.c+';position:absolute;top:6px;right:6px;margin:0;opacity:.92">'+s.n+'</span><div class="b" style="text-align:center"><div class="p">'+approx+money(v)+'</div><div class="s">'+ship+'</div><div class="st" style="text-align:center">'+(it.rating!=null?stars(it.rating):t.noRate)+'</div></div></a>';
+ return '<a class="card" href="'+esc(it.url)+'" style="position:relative"><img loading="lazy" src="'+esc(it.image||"")+'" alt="" onerror="var p=window.SHOP_API?window.SHOP_API+\'/img?u=\'+encodeURIComponent(this.src):\'\';if(!this.dataset.p&&p){this.dataset.p=1;this.src=p}else{this.style.visibility=\'hidden\'}"><span class="tag" style="background:'+s.c+';position:absolute;top:6px;right:6px;margin:0;opacity:.92">'+s.n+'</span><div class="b" style="text-align:center"><div class="p">'+approx+money(v)+'</div><div class="s">'+ship+'</div><div class="st" style="text-align:center">'+(it.rating!=null?stars(it.rating):t.noRate)+'</div></div></a>';
 }
 function linkTile(s,q){
  const t=T();
