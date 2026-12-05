@@ -120,7 +120,7 @@ function card(it){
  if(v.s==null){ship=t.shipNo}
  else if(v.s===0){ship=t.shipFree}
  else{ship="+ "+moneyS(v)+" "+t.shipPlus}
- return '<a class="card" href="'+esc(it.url)+'" style="position:relative"><img loading="lazy" src="'+esc(it.image||"")+'" alt=""><span class="tag" style="background:'+s.c+';position:absolute;top:6px;right:6px;margin:0;opacity:.92">'+s.n+'</span><div class="b" style="text-align:center"><div class="p">'+approx+money(v)+'</div><div class="s">'+ship+'</div><div class="st" style="text-align:center">'+(it.rating!=null?stars(it.rating):t.noRate)+'</div></div></a>';
+ return '<a class="card" href="'+esc(it.url)+'" style="position:relative"><img loading="lazy" src="'+esc(it.image||"")+'" alt="" onerror="this.style.visibility=\'hidden\'"><span class="tag" style="background:'+s.c+';position:absolute;top:6px;right:6px;margin:0;opacity:.92">'+s.n+'</span><div class="b" style="text-align:center"><div class="p">'+approx+money(v)+'</div><div class="s">'+ship+'</div><div class="st" style="text-align:center">'+(it.rating!=null?stars(it.rating):t.noRate)+'</div></div></a>';
 }
 function linkTile(s,q){
  const t=T();
@@ -211,3 +211,4 @@ function renderAll(){
 }
 $("f").onsubmit=e=>{e.preventDefault();$("q").blur();run()};
 renderAll();
+(()=>{const r=$("res"),h=document.querySelector("header");r.addEventListener("scroll",()=>{const y=r.scrollTop;if(y>90&&r.scrollHeight-r.clientHeight>420&&!h.classList.contains("min"))h.classList.add("min");else if(y<8&&h.classList.contains("min"))h.classList.remove("min")},{passive:true})})();
