@@ -119,6 +119,7 @@ function renderPanel(){
  const b=document.createElement("button");b.type="button";b.className="pbtn";b.textContent=t.setClear;
  b.onclick=()=>{localStorage.removeItem("s30hist");renderHist()};p.appendChild(b);
 }
+$("logo").onclick=()=>{RUNID++;st.f={};st.sort="best";st.sortSet=0;STORES.forEach(s=>st.s[s.id]=1);save();$("q").value="";$("Lgo").classList.remove("ready");localStorage.removeItem("s30hist");const out=$("res");delete out.dataset.busy;$("panel").classList.remove("open");document.querySelector("header").classList.remove("min");renderAll();$("q").focus()};
 $("gear").onclick=e=>{e.stopPropagation();$("panel").classList.toggle("open")};
 document.addEventListener("click",e=>{const p=$("panel");if(p.classList.contains("open")&&!p.contains(e.target)&&e.target.id!=="gear")p.classList.remove("open")});
 function heroHTML(t){
