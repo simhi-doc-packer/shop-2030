@@ -25,6 +25,7 @@ body{overscroll-behavior:none}
 #app{position:relative;max-width:520px;margin:0 auto;height:100%;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 header{position:relative;margin:8px 10px 0;padding:14px 14px 10px;background:var(--surf);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);border:1px solid var(--bd);border-radius:26px;box-shadow:var(--sh);z-index:5;max-height:52vh;overflow:auto}
 h1{margin:0 0 10px;font-size:21px;font-weight:800;letter-spacing:-.3px;display:flex;align-items:center;gap:10px;padding-inline-end:112px}
+.logo{border:0;cursor:pointer;padding:0}.logo:active{transform:scale(.9)}
 .logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--ac1),var(--ac2));display:inline-flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(255,107,94,.4);flex:none}
 .logo img{filter:brightness(0) invert(1)}
 .sb{display:flex;gap:8px}
@@ -109,7 +110,7 @@ header.min{padding-bottom:12px}
 <header>
 <button id="tog" type="button" aria-label="filters">&#9776;</button>
 <button id="gear" type="button" aria-label="settings">&#9881;&#65039;</button>
-<h1><span class="logo"><img src="bag.svg" width="28" alt=""></span> <span id="Ltitle">חיפוש קניות</span></h1>
+<h1><button class="logo" id="logo" type="button" aria-label="new search"><img src="bag.svg" width="28" alt=""></button> <span id="Ltitle">חיפוש קניות</span></h1>
 <form class="sb" id="f"><input id="q" type="search" enterkeyhint="search" placeholder="חפש מוצר (בכל שפה)" autocomplete="off"><button id="Lgo">חפש</button></form>
 <div class="row" id="histrow" style="display:none;align-items:center;flex-wrap:wrap"><span class="lbl" id="Lhist" style="margin:0">חיפושים אחרונים:</span><span id="hist" style="display:flex;flex-wrap:wrap;gap:6px"></span></div>
 <div class="lbl" id="Lsort">מיון</div>
@@ -124,5 +125,5 @@ header.min{padding-bottom:12px}
 </div>
 <script src="config.js"></script>
 <script src="lang.js?v=8"></script>
-<script src="app.js?v=13"></script>
+<script src="app.js?v=14"></script>
 </body></html>
