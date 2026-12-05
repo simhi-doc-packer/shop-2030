@@ -121,6 +121,11 @@ function renderPanel(){
 }
 $("gear").onclick=e=>{e.stopPropagation();$("panel").classList.toggle("open")};
 document.addEventListener("click",e=>{const p=$("panel");if(p.classList.contains("open")&&!p.contains(e.target)&&e.target.id!=="gear")p.classList.remove("open")});
+function heroHTML(t){
+ const lg=STORES.map((s,i)=>'<span class="hl" style="background:'+s.c+';animation-delay:'+(i*0.65)+'s">'+s.l+'</span>').join("");
+ const sg=(t.sugs||[]).map(x=>'<button type="button" class="pill sug">'+esc(x)+'</button>').join("");
+ return '<div class="hero"><div class="hlogos">'+lg+'</div><div class="htitle">'+esc(t.empty)+'</div><div class="hsub">'+esc(t.sugT||"")+'</div><div class="sugs">'+sg+'</div></div>';
+}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function stars(r){if(r==null)return"";const k=Math.round(r);return "★".repeat(k)+"☆".repeat(5-k)+" "+Number(r).toFixed(1)}
 function card(it){
@@ -205,12 +210,15 @@ function renderAll(){
  document.documentElement.lang=st.lang;document.documentElement.dir=t.dir;
  $("Ltitle").textContent=t.title;$("Lgo").textContent=t.go;$("q").placeholder=t.ph;
  $("Lsort").textContent=t.sort;$("Lfilter").textContent=t.filter;$("Lstores").textContent=t.stores;$("Lhist").textContent=t.recent;
- if(!$("res").dataset.busy)$("res").innerHTML='<div class="empty">'+t.empty+'</div>';
+ if(!$("res").dataset.busy)$("res").innerHTML=heroHTML(t);
  renderSort();
  pills($("filters"),[["rating",t.filters[0]],["ship",t.filters[1]]],st.f);
  pills($("stores"),STORES.map(s=>[s.id,s.n]),st.s);
  renderHist();renderPanel();
 }
+$("res").addEventListener("click",e=>{const b=e.target.closest(".sug");if(!b)return;$("q").value=b.textContent;document.querySelector("header").classList.add("min");run()});
+$("q").addEventListener("input",()=>{$("Lgo").classList.toggle("ready",!!$("q").value.trim())});
+(()=>{const bg=document.createElement("div");bg.id="bgl";bg.setAttribute("aria-hidden","true");const pos=[[6,14],[74,9],[14,58],[84,52],[42,86],[58,32],[24,40],[68,74]];for(let k=0;k<pos.length;k++){const s=STORES[k%STORES.length];const sp=document.createElement("span");sp.className="bl";sp.textContent=k===6?"🛍️":s.l;sp.style.left=pos[k][0]+"%";sp.style.top=pos[k][1]+"%";sp.style.color="#ffffff";sp.style.animationDuration=(17+k*2.4)+"s";sp.style.animationDelay=(-k*2.1)+"s";bg.appendChild(sp)}document.body.appendChild(bg)})();
 $("f").onsubmit=e=>{e.preventDefault();$("q").blur();document.querySelector("header").classList.add("min");run()};
 renderAll();
 (()=>{const r=$("res"),h=document.querySelector("header");$("tog").onclick=e=>{e.stopPropagation();h.classList.toggle("min")};r.addEventListener("scroll",()=>{const y=r.scrollTop;if(y>90&&r.scrollHeight-r.clientHeight>420&&!h.classList.contains("min"))h.classList.add("min");},{passive:true})})();
