@@ -168,7 +168,7 @@ async function run(){
     let h="";
     if(a.length)h+='<div class="lbl" style="margin:6px 2px">'+t.oneList+sortName()+'</div>';
     if(a.length)h+='<div class="grid">'+a.map(card).join("")+(done?miss.map(s=>linkTile(s,q)).join(""):pending.size?SKEL(2):"")+'</div>';
-    else if(done)h+=miss.length?'<div class="grid">'+miss.map(s=>linkTile(s,q)).join("")+'</div>':'<div class="empty">'+t.none+'</div>';
+    else if(done)h+='<div class="empty sm">'+t.none+'</div>'+(miss.length?'<div class="grid">'+miss.map(s=>linkTile(s,q)).join("")+'</div>':'');
     else h+='<div class="empty sm">'+t.searching+'</div><div class="grid">'+SKEL(6)+'</div>';
     if(pending.size)h+='<div class="lbl" style="margin-top:10px">'+t.stillT+[...pending].map(id=>{const s=STORES.find(x=>x.id===id);return s?s.n:id}).join(", ")+'</div>';
     if(done&&st.cur==="ils"&&RATE&&a.some(i=>["$","£"].includes(i.currency||"$"))){let fxs=t.fxt+RATE.toFixed(3);if(GBPRATE&&a.some(i=>(i.currency||"$")==="£"))fxs+=t.fxg+GBPRATE.toFixed(3);h+='<div class="lbl" style="margin-top:10px">'+fxs+t.fxt2+RATEINFO+t.fxt3+'</div>'}
