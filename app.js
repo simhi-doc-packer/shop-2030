@@ -17,7 +17,7 @@ const STORES=[
 ];
 const LANGS=window.SHOP_LANGS||[];
 const I18N={};LANGS.forEach(L=>{I18N[L.code]=Object.assign({},L.t,{dir:L.dir})});
-const st=JSON.parse(localStorage.getItem("shopst2")||"null")||{f:{},s:{amazon:1,ali:1,temu:1,shein:1,next:1}};
+const st=JSON.parse(localStorage.getItem("s30st")||"null")||{f:{},s:{amazon:1,ali:1,temu:1,shein:1,next:1}};
 if(!st.sort)st.sort="best";
 else if(st.sort==="asc"&&!st.sortSet)st.sort="best";
 if(!st.lang)st.lang="he";
@@ -45,7 +45,7 @@ const toDisp=it=>{
 const num=n=>{const r=Math.round(n*10)/10;return Number.isInteger(r)?String(r):r.toFixed(1)};
 const money=v=>v.ils?num(v.p)+" ₪":(v.c||"")+num(v.p);
 const moneyS=v=>v.ils?num(v.s)+" ₪":(v.c||"")+num(v.s);
-function save(){localStorage.setItem("shopst2",JSON.stringify(st))}
+function save(){localStorage.setItem("s30st",JSON.stringify(st))}
 function pills(box,items,obj){
  box.innerHTML="";
  items.forEach(([id,n])=>{const l=document.createElement("label");l.className="pill"+(obj[id]?" on":"");
@@ -62,8 +62,8 @@ function sortpills(box,names){
   box.appendChild(l)});
 }
 function renderSort(){sortpills($("sorts"),T().sorts)}
-function hist(){try{return JSON.parse(localStorage.getItem("shophist")||"[]")}catch(e){return[]}}
-function addHist(t){let h=hist().filter(x=>x!==t);h.unshift(t);localStorage.setItem("shophist",JSON.stringify(h.slice(0,8)));renderHist()}
+function hist(){try{return JSON.parse(localStorage.getItem("s30hist")||"[]")}catch(e){return[]}}
+function addHist(t){let h=hist().filter(x=>x!==t);h.unshift(t);localStorage.setItem("s30hist",JSON.stringify(h.slice(0,8)));renderHist()}
 function renderHist(){
  const h=hist(),row=$("histrow");
  if(!h.length){row.style.display="none";return}
@@ -72,7 +72,7 @@ function renderHist(){
  h.forEach(t=>{const b=document.createElement("button");b.type="button";b.className="pill hp";b.textContent=t;
   b.onclick=()=>{$("q").value=t;run()};box.appendChild(b)});
  const c=document.createElement("button");c.type="button";c.className="pill hp hclear";c.textContent=T().clear;
- c.onclick=()=>{localStorage.removeItem("shophist");renderHist()};box.appendChild(c);
+ c.onclick=()=>{localStorage.removeItem("s30hist");renderHist()};box.appendChild(c);
 }
 function optRow(parent,label,names,cur,cb){
  const d=document.createElement("div");d.className="pr";
@@ -105,7 +105,7 @@ function renderPanel(){
  optRow(p,t.setCur,t.curs,st.cur==="ils"?0:1,i=>{st.cur=i===0?"ils":"usd";save();renderAll();if($("q").value.trim())run()});
  optRow(p,t.setSort,t.sorts,SORTIDS.indexOf(st.sort),i=>{st.sort=SORTIDS[i];st.sortSet=1;save();renderAll();if($("q").value.trim())run()});
  const b=document.createElement("button");b.type="button";b.className="pbtn";b.textContent=t.setClear;
- b.onclick=()=>{localStorage.removeItem("shophist");renderHist()};p.appendChild(b);
+ b.onclick=()=>{localStorage.removeItem("s30hist");renderHist()};p.appendChild(b);
 }
 $("gear").onclick=e=>{e.stopPropagation();$("panel").classList.toggle("open")};
 document.addEventListener("click",e=>{const p=$("panel");if(p.classList.contains("open")&&!p.contains(e.target)&&e.target.id!=="gear")p.classList.remove("open")});
