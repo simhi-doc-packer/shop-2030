@@ -12,15 +12,15 @@
 <link rel="icon" href="bag.svg" type="image/svg+xml">
 <title>🛍️ השוואת מחירים</title>
 <style>
-:root{--bg1:#fff2e9;--bg2:#ffd9c2;--surf:rgba(255,255,255,.72);--surf2:#fff;--bd:rgba(255,120,90,.28);--tx:#2b1511;--tx2:#6e4a41;--ac1:#ff6b5e;--ac2:#ff9a52;--acs:#fff0e8;--ok:#ffe4d3;--okb:#ff8a5e;--sh:0 6px 24px rgba(255,107,94,.16);--sheet:#fff7f2;--b1:.55;--b2:.32;--b3:.42;--blo:.16;--star:#f08a00;--note:#fff1d6;--noteb:#f5c978;--skb:#ffe2d6;--skh:#fff3ec;--danger:#c4301f}
-@media (prefers-color-scheme:dark){html,body{background:linear-gradient(150deg,#9e1020,#c23312 30%,#e05a1e 62%,#a5123a 95%) fixed}:root{--bg1:#180b10;--bg2:#2c1013;--surf:rgba(56,26,26,.62);--surf2:#2e1a18;--bd:rgba(255,140,110,.28);--tx:#fff0ea;--tx2:#e0b8aa;--ac1:#ff7a6b;--ac2:#ffa45f;--acs:#3f241d;--ok:#5a2c20;--okb:#ff9068;--sh:0 6px 24px rgba(0,0,0,.45);--sheet:#211013;--b1:.38;--b2:.22;--b3:.34;--blo:.13;--star:#ffb347;--note:#3d2d18;--noteb:#8a6a30;--skb:#3a231e;--skh:#4d2f27;--danger:#ff8c7a}}
+:root{--bg1:#fff2e9;--bg2:#ffd9c2;--surf:rgba(255,255,255,.72);--surf2:#fff;--bd:rgba(255,120,90,.28);--tx:#2b1511;--tx2:#6e4a41;--ac1:#ff6b5e;--ac2:#ff9a52;--acs:#fff0e8;--ok:#ffe4d3;--okb:#ff8a5e;--sh:0 6px 24px rgba(255,107,94,.16);--sheet:#fff7f2;--b1:.55;--b2:.32;--b3:.42;--blo:.24;--star:#f08a00;--note:#fff1d6;--noteb:#f5c978;--skb:#ffe2d6;--skh:#fff3ec;--danger:#c4301f}
+@media (prefers-color-scheme:dark){html,body{background:linear-gradient(150deg,#9e1020,#c23312 30%,#e05a1e 62%,#a5123a 95%) fixed}:root{--bg1:#180b10;--bg2:#2c1013;--surf:rgba(56,26,26,.62);--surf2:#2e1a18;--bd:rgba(255,140,110,.28);--tx:#fff0ea;--tx2:#e0b8aa;--ac1:#ff7a6b;--ac2:#ffa45f;--acs:#3f241d;--ok:#5a2c20;--okb:#ff9068;--sh:0 6px 24px rgba(0,0,0,.45);--sheet:#211013;--b1:.38;--b2:.22;--b3:.34;--blo:.2;--star:#ffb347;--note:#3d2d18;--noteb:#8a6a30;--skb:#3a231e;--skh:#4d2f27;--danger:#ff8c7a}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;font-family:-apple-system,"SF Pro Text","Heebo","Segoe UI",Roboto,Arial,sans-serif;background:linear-gradient(150deg,#d81f26,#f9441c 30%,#ff7a2f 62%,#e8264f 95%) fixed;color:var(--tx);-webkit-text-size-adjust:100%}
-body::before{content:"";position:fixed;inset:-25%;z-index:-2;pointer-events:none;background:radial-gradient(38% 32% at 18% 22%,rgba(255,196,96,var(--b1)) 0,transparent 70%),radial-gradient(34% 30% at 82% 15%,rgba(255,244,224,var(--b2)) 0,transparent 70%),radial-gradient(42% 38% at 78% 82%,rgba(255,64,128,var(--b3)) 0,transparent 70%),radial-gradient(36% 32% at 12% 88%,rgba(255,232,168,var(--b2)) 0,transparent 70%);animation:bgflow 30s ease-in-out infinite alternate;will-change:transform}
-@keyframes bgflow{from{transform:translate3d(-4%,-3%,0) scale(1) rotate(-1deg)}to{transform:translate3d(4%,3%,0) scale(1.08) rotate(1deg)}}
+body::before{content:"";position:fixed;inset:-25%;z-index:-2;pointer-events:none;background:radial-gradient(38% 32% at 18% 22%,rgba(255,196,96,var(--b1)) 0,transparent 70%),radial-gradient(34% 30% at 82% 15%,rgba(255,244,224,var(--b2)) 0,transparent 70%),radial-gradient(42% 38% at 78% 82%,rgba(255,64,128,var(--b3)) 0,transparent 70%),radial-gradient(36% 32% at 12% 88%,rgba(255,232,168,var(--b2)) 0,transparent 70%);animation:bgflow 22s ease-in-out infinite alternate;will-change:transform}
+@keyframes bgflow{from{transform:translate3d(-5%,-4%,0) scale(1) rotate(-1.5deg)}to{transform:translate3d(5%,4%,0) scale(1.1) rotate(1.5deg)}}
 #bgl{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.bl{position:absolute;height:30px;width:auto;opacity:var(--blo);filter:blur(.3px) drop-shadow(0 2px 6px rgba(0,0,0,.25));animation:drift 22s ease-in-out infinite;will-change:transform}
-@keyframes drift{0%,100%{transform:translate3d(0,0,0) rotate(-5deg)}50%{transform:translate3d(16px,-30px,0) rotate(6deg)}}
+.bl{position:absolute;height:34px;width:auto;opacity:var(--blo);filter:blur(.2px) drop-shadow(0 2px 6px rgba(0,0,0,.25));animation:drift 12s ease-in-out infinite;will-change:transform}
+@keyframes drift{0%,100%{transform:translate3d(-30px,20px,0) rotate(-9deg)}50%{transform:translate3d(50px,-90px,0) rotate(10deg)}}
 body{overscroll-behavior:none}
 #app{position:relative;max-width:520px;margin:0 auto;height:100%;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 header{position:relative;margin:8px 10px 0;padding:14px 14px 10px;background:var(--surf);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);border:1px solid var(--bd);border-radius:26px;box-shadow:var(--sh);z-index:5;max-height:52vh;overflow:auto}
@@ -73,9 +73,9 @@ html[dir=rtl] .store .go{transform:scaleX(-1)}
 #res>.lbl,#res>.empty{color:#fff;text-shadow:0 1px 6px rgba(60,0,0,.5)}
 .hero{text-align:center;padding:30px 14px 14px;animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
 .hlogos{display:flex;justify-content:center;gap:13px;margin-bottom:22px}
-.hl{width:64px;height:52px;border-radius:17px;background:#fff;display:inline-flex;align-items:center;justify-content:center;border:2px solid rgba(255,255,255,.9);box-shadow:0 10px 24px rgba(0,0,0,.3),0 0 18px rgba(255,255,255,.25)}
-.hl img{max-width:80%;max-height:62%;display:block}animation:bob 5.2s ease-in-out infinite;will-change:transform}
-@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-11px) rotate(3deg)}}
+.hl{width:64px;height:52px;border-radius:17px;background:#fff;display:inline-flex;align-items:center;justify-content:center;border:2px solid rgba(255,255,255,.9);box-shadow:0 10px 24px rgba(0,0,0,.3),0 0 18px rgba(255,255,255,.25);animation:bob 3.4s ease-in-out infinite;will-change:transform}
+.hl img{max-width:80%;max-height:62%;display:block}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-15px) rotate(5deg)}}
 .htitle{font-size:25px;font-weight:800;line-height:1.3;background:linear-gradient(90deg,#ffffff,#ffe3c4,#ffd6e8,#ffffff);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 9s linear infinite}
 @keyframes flow{from{background-position:0 0}to{background-position:300% 0}}
 .hsub{color:rgba(255,255,255,.92);font-size:14px;margin:12px 0 12px;font-weight:600;text-shadow:0 1px 5px rgba(60,0,0,.45)}
@@ -110,7 +110,7 @@ html[dir=rtl] .store .go{transform:scaleX(-1)}
 button.pill{appearance:none;-webkit-appearance:none}
 header.min #Lsort,header.min #sorts,header.min #Lfilter,header.min #filters,header.min #Lstores,header.min #stores,header.min #histrow{display:none}
 header.min{padding-bottom:12px}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){.bl,.hl,body::before,.htitle,.logo::after{animation-duration:2.2s!important}.bl{animation-duration:18s!important}body::before{animation-duration:40s!important}.hl{animation-duration:5s!important}.htitle{animation-duration:14s!important}.logo::after{animation-duration:6s!important}.card,.hero{animation-duration:.2s!important}*{transition:none!important}}
 </style></head><body>
 <div id="app">
 <header>
@@ -132,5 +132,5 @@ header.min{padding-bottom:12px}
 <script src="config.js"></script>
 <script src="lang.js?v=8"></script>
 <script src="logos.js?v=1"></script>
-<script src="app.js?v=19"></script>
+<script src="app.js?v=20"></script>
 </body></html>
