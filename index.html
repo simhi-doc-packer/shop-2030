@@ -19,7 +19,7 @@ html,body{margin:0;height:100%;font-family:-apple-system,"SF Pro Text","Heebo","
 body{overscroll-behavior:none}
 #app{position:relative;max-width:520px;margin:0 auto;height:100%;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 header{position:relative;margin:8px 10px 0;padding:14px 14px 10px;background:var(--surf);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);border:1px solid var(--bd);border-radius:26px;box-shadow:var(--sh);z-index:5;max-height:52vh;overflow:auto}
-h1{margin:0 0 10px;font-size:21px;font-weight:800;letter-spacing:-.3px;display:flex;align-items:center;gap:10px;padding-inline-end:48px}
+h1{margin:0 0 10px;font-size:21px;font-weight:800;letter-spacing:-.3px;display:flex;align-items:center;gap:10px;padding-inline-end:112px}
 .logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--ac1),var(--ac2));display:inline-flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(255,107,94,.4);flex:none}
 .logo img{filter:brightness(0) invert(1)}
 .sb{display:flex;gap:8px}
@@ -30,6 +30,7 @@ h1{margin:0 0 10px;font-size:21px;font-weight:800;letter-spacing:-.3px;display:f
 .sb button:active{transform:scale(.95)}
 .row{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;margin-top:6px;padding:2px 2px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .row::-webkit-scrollbar{display:none}
+#tog{inset-inline-end:66px!important;font-size:18px}
 #panel .row{flex-wrap:wrap;overflow:visible}
 #histrow{flex-wrap:nowrap!important;overflow-x:auto;gap:8px}#histrow .lbl{white-space:nowrap}#hist{flex-wrap:nowrap!important}
 .pill{flex:none;white-space:nowrap}
@@ -66,7 +67,7 @@ html[dir=rtl] .store .go{transform:scaleX(-1)}
 .skimg{aspect-ratio:1}
 .skl{height:12px;border-radius:6px;margin:8px auto 0}.skl.w1{width:50%;height:16px}.skl.w2{width:70%}
 @keyframes shim{from{background-position:100% 0}to{background-position:-100% 0}}
-#gear{position:absolute;top:14px;inset-inline-end:14px;border:0;background:var(--surf2);border:1px solid var(--bd);border-radius:14px;font-size:20px;width:44px;height:44px;color:var(--tx)}
+#tog,#gear{position:absolute;top:14px;inset-inline-end:14px;border:0;background:var(--surf2);border:1px solid var(--bd);border-radius:14px;font-size:20px;width:44px;height:44px;color:var(--tx)}
 #panel{display:none;position:absolute;top:calc(env(safe-area-inset-top) + 72px);inset-inline-end:18px;z-index:60;background:var(--surf2);border:1px solid var(--bd);border-radius:20px;box-shadow:0 12px 40px rgba(0,0,0,.35);padding:14px;width:min(300px,calc(100vw - 40px));text-align:start;max-height:70vh;overflow:auto}
 #panel.open{display:block;animation:rise .25s both}
 #panel .pt{font-weight:800;font-size:16px;margin-bottom:10px}
@@ -89,6 +90,7 @@ header.min{padding-bottom:12px}
 </style></head><body>
 <div id="app">
 <header>
+<button id="tog" type="button" aria-label="filters">&#9776;</button>
 <button id="gear" type="button" aria-label="settings">&#9881;&#65039;</button>
 <h1><span class="logo"><img src="bag.svg" width="28" alt=""></span> <span id="Ltitle">חיפוש קניות</span></h1>
 <form class="sb" id="f"><input id="q" type="search" enterkeyhint="search" placeholder="חפש מוצר (בכל שפה)" autocomplete="off"><button id="Lgo">חפש</button></form>
@@ -105,5 +107,5 @@ header.min{padding-bottom:12px}
 </div>
 <script src="config.js"></script>
 <script src="lang.js?v=8"></script>
-<script src="app.js?v=9"></script>
+<script src="app.js?v=10"></script>
 </body></html>
