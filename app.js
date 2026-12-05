@@ -207,7 +207,7 @@ async function run(){
 }
 function renderAll(){
  const t=T();
- document.documentElement.lang=st.lang;document.documentElement.dir=t.dir;
+ document.title="🛍️ "+t.title;document.documentElement.lang=st.lang;document.documentElement.dir=t.dir;
  $("Ltitle").textContent=t.title;$("Lgo").textContent=t.go;$("q").placeholder=t.ph;
  $("Lsort").textContent=t.sort;$("Lfilter").textContent=t.filter;$("Lstores").textContent=t.stores;$("Lhist").textContent=t.recent;
  if(!$("res").dataset.busy)$("res").innerHTML=heroHTML(t);
