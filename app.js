@@ -34,13 +34,13 @@ async function loadRate(){
 const toDisp=it=>{
  const c=it.currency||"$";
  if(st.cur==="usd"){
-  if(c==="£"&&USDGBP)return {p:it.price/USDGBP,s:it.shipping==null?null:it.shipping/USDGBP,ils:false,c:"$"};
-  return {p:it.price,s:it.shipping,ils:false,c};
+  if(c==="£"&&USDGBP)return {p:it.price/USDGBP,s:it.shipping==null?null:it.shipping/USDGBP,ils:false,c:"$",ok:true};
+  return {p:it.price,s:it.shipping,ils:false,c,ok:c==="$"};
  }
- if(c==="₪")return {p:it.price,s:it.shipping,ils:true,real:true,c};
- if(c==="$"&&RATE)return {p:it.price*RATE,s:it.shipping==null?null:it.shipping*RATE,ils:true,real:false,c};
- if(c==="£"&&GBPRATE)return {p:it.price*GBPRATE,s:it.shipping==null?null:it.shipping*GBPRATE,ils:true,real:false,c};
- return {p:it.price,s:it.shipping,ils:false,c};
+ if(c==="₪")return {p:it.price,s:it.shipping,ils:true,real:true,c,ok:true};
+ if(c==="$"&&RATE)return {p:it.price*RATE,s:it.shipping==null?null:it.shipping*RATE,ils:true,real:false,c,ok:true};
+ if(c==="£"&&GBPRATE)return {p:it.price*GBPRATE,s:it.shipping==null?null:it.shipping*GBPRATE,ils:true,real:false,c,ok:true};
+ return {p:it.price,s:it.shipping,ils:false,c,ok:false};
 };
 const num=n=>{const r=Math.round(n*10)/10;return Number.isInteger(r)?String(r):r.toFixed(1)};
 const money=v=>v.ils?num(v.p)+" ₪":(v.c||"")+num(v.p);
@@ -52,6 +52,18 @@ function pills(box,items,obj){
   l.innerHTML='<input type="checkbox"'+(obj[id]?" checked":"")+'>'+n;
   l.querySelector("input").onchange=e=>{obj[id]=e.target.checked?1:0;l.classList.toggle("on",e.target.checked);save();if($("q").value.trim())run()};
   box.appendChild(l)});
+}
+function sortItems(a,key){
+ if(st.sort==="rating"){a.sort((x,y)=>(y.rating||-1)-(x.rating||-1));return a}
+ const conv=a.filter(i=>toDisp(i).ok),un=a.filter(i=>!toDisp(i).ok);
+ if(st.sort==="asc")conv.sort((x,y)=>key(x)-key(y));
+ else if(st.sort==="desc")conv.sort((x,y)=>key(y)-key(x));
+ else{
+  const ps=conv.map(key),mn=Math.min.apply(null,ps),mx=Math.max.apply(null,ps),rg=(mx-mn)||1;
+  const sc=i=>{const pn=(key(i)-mn)/rg;const rn=i.rating==null?0.4:Math.max(0,Math.min(1,i.rating/5));return 0.55*rn+0.45*(1-pn)};
+  conv.sort((x,y)=>sc(y)-sc(x));
+ }
+ return conv.concat(un);
 }
 const SORTIDS=["best","asc","desc","rating"];
 function sortpills(box,names){
@@ -150,17 +162,7 @@ async function run(){
    let items=[];const miss=[];const pending=new Set(sel.map(s=>s.id));
    const key=i=>{const v=toDisp(i);return v.p+(v.s||0)};
    const applyF=()=>{let a=items;if(st.f.ship)a=a.filter(i=>i.shipping===0);if(st.f.rating)a=a.filter(i=>i.rating!=null&&i.rating>=4);return a.filter(i=>typeof i.price==="number")};
-   const sortA=a=>{
-    if(st.sort==="asc")a.sort((x,y)=>key(x)-key(y));
-    else if(st.sort==="desc")a.sort((x,y)=>key(y)-key(x));
-    else if(st.sort==="rating")a.sort((x,y)=>(y.rating||-1)-(x.rating||-1));
-    else{
-     const ps=a.map(key),mn=Math.min(...ps),mx=Math.max(...ps),rg=(mx-mn)||1;
-     const sc=i=>{const pn=(key(i)-mn)/rg;const rn=i.rating==null?0.4:Math.max(0,Math.min(1,i.rating/5));return 0.55*rn+0.45*(1-pn)};
-     a.sort((x,y)=>sc(y)-sc(x));
-    }
-    return a;
-   };
+   const sortA=a=>sortItems(a,key);
    const sortName=()=>T().sorts[SORTIDS.indexOf(st.sort)];
    const render=done=>{
     if(!alive())return;
@@ -212,3 +214,18 @@ function renderAll(){
 $("f").onsubmit=e=>{e.preventDefault();$("q").blur();document.querySelector("header").classList.add("min");run()};
 renderAll();
 (()=>{const r=$("res"),h=document.querySelector("header");$("tog").onclick=e=>{e.stopPropagation();h.classList.toggle("min")};r.addEventListener("scroll",()=>{const y=r.scrollTop;if(y>90&&r.scrollHeight-r.clientHeight>420&&!h.classList.contains("min"))h.classList.add("min");},{passive:true})})();
+
+if(/[?&]sftest/.test(location.search)){
+ try{
+  st.cur="ils";RATE=null;GBPRATE=null;USDGBP=null;
+  const f=(price,currency)=>({store:"ali",title:"x",image:"",price,currency,shipping:null,rating:4,url:"#"});
+  const k=i=>{const v=toDisp(i);return v.p+(v.s||0)};
+  st.sort="asc";const t1=sortItems([f(100,"₪"),f(10,"$"),f(50,"₪")],k);
+  st.sort="desc";const t2=sortItems([f(100,"₪"),f(10,"$"),f(50,"₪")],k);
+  st.sort="best";const t3=sortItems([f(100,"₪"),f(10,"$"),f(50,"₪")],k);
+  const ok=t1[0].price===50&&t1[1].price===100&&t1[2].currency==="$"
+   &&t2[0].price===100&&t2[1].price===50&&t2[2].currency==="$"
+   &&t3[2].currency==="$"&&t3.length===3;
+  document.title="SFTEST:"+(ok?"PASS":"FAIL");
+ }catch(e){document.title="SFTEST:ERR"}
+}
